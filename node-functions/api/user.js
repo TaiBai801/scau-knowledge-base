@@ -14,7 +14,7 @@
 //   POST { action: 'verify', token } → 200 { valid: true, username, displayName } / 401 { error }
 import { readJsonWithEtagSigned, writeJsonIfMatch, hasSecret } from './_cos.js';
 import { hashPassword, verifyPassword, signUserToken, verifyUserToken, rateLimit, json, parseBody, validateStudentId } from './_userauth.js';
-import { auditLog } from './_auth.js';
+import { auditLog, verifyToken } from './_auth.js';
 
 const USER_KEY = 'data/users.json';
 const DATA_KEY = 'data/users-data.json'; // 学生个人数据同步（按用户隔离，private）
@@ -211,6 +211,54 @@ export async function onRequestPost({ request }) {
       const item = rec && rec[key];
       if (!item) return json({ ok: true, found: false });
       return json({ ok: true, found: true, value: item.value, updatedAt: item.updatedAt });
+    }
+
+    // ── 管理端：用户搜索 / 列表（管理员与二级管理员均可，只读脱敏）──
+    if (action === 'adminListUsers') {
+      const who = verifyToken(String(body.token || ''));
+      if (!who || Number(who.role) < 1) return json({ error: '权限不足' }, 403);
+      if (!rateLimit('adminList:' + ip, 30, 60_000)) return json({ error: '请求过于频繁，请稍后再试' }, 429);
+      const kw = String(body.keyword || '').trim().toLowerCase();
+      const data = await readJsonWithEtagSigned(USER_KEY);
+      const state = normalizeUsersState(data.data);
+      const all = Object.values(state.users);
+      const hit = (u) => !kw || [u.username, u.displayName, u.realName, u.studentId]
+        .some((x) => String(x || '').toLowerCase().includes(kw));
+      const matched = all.filter(hit);
+      const list = matched.slice(0, 100).map((u) => ({
+        ...publicUser(u),
+        lastLoginAt: u.lastLoginAt || 0,
+        pwdResetAt: u.pwdResetAt || 0,
+        pwdResetBy: u.pwdResetBy || '',
+      }));
+      return json({ ok: true, total: all.length, matched: matched.length, list });
+    }
+
+    // ── 管理端：重置学生密码（问不到本人时由管理员设临时密码）──
+    if (action === 'adminResetPassword') {
+      const who = verifyToken(String(body.token || ''));
+      if (!who || Number(who.role) < 1) return json({ error: '权限不足' }, 403);
+      const target = String(body.username || '').trim();
+      const password = String(body.password || '');
+      if (!target) return json({ error: '缺用户名' }, 400);
+      if (password.length < 6 || password.length > 64) return json({ error: '临时密码长度需 6-64 位' }, 400);
+      for (let i = 0; i < 4; i++) {
+        const { data, etag } = await readJsonWithEtagSigned(USER_KEY);
+        const state = normalizeUsersState(data);
+        const u = state.users[target];
+        if (!u) return json({ error: '用户不存在' }, 404);
+        const { salt, hash } = hashPassword(password);
+        u.salt = salt;
+        u.hash = hash;
+        u.pwdResetAt = Date.now();
+        u.pwdResetBy = who.username;
+        const wr = await writeJsonIfMatch(USER_KEY, state, etag, 'private');
+        if (wr.ok) {
+          await auditLog(who.username, Number(who.role), 'user:resetPwd', target);
+          return json({ ok: true, username: target });
+        }
+      }
+      return json({ error: '并发冲突，请重试' }, 409);
     }
 
     return json({ error: 'unknown action: ' + action }, 400);
