@@ -85,10 +85,25 @@ export async function restoreUser() {
 }
 
 // ── 注册 ──
-export async function registerUser(username, password, displayName, studentId = '', realName = '') {
-  const data = await apiUser('register', { username, password, displayName, studentId, realName })
+export async function registerUser(username, password, displayName, studentId = '', realName = '', email = '') {
+  const data = await apiUser('register', { username, password, displayName, studentId, realName, email })
   saveSession(data.token, data.user)
   return data.user
+}
+
+// ── 忘记密码：发送邮箱验证码（返回 { sent, masked?, hint? }）──
+export async function sendForgotCode(username) {
+  return apiUser('forgotSend', { username })
+}
+
+// ── 忘记密码：凭验证码重设密码 ──
+export async function resetPasswordByCode(username, code, password) {
+  return apiUser('forgotReset', { username, code, password })
+}
+
+// ── 绑定 / 补绑找回邮箱 ──
+export async function bindEmail(email) {
+  return apiUser('bindEmail', { token: getToken(), email })
 }
 
 // ── 绑定 / 补绑学号（四六级活动：进入练习前要求）──

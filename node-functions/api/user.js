@@ -15,6 +15,7 @@
 import { readJsonWithEtagSigned, writeJsonIfMatch, hasSecret } from './_cos.js';
 import { hashPassword, verifyPassword, signUserToken, verifyUserToken, rateLimit, json, parseBody, validateStudentId } from './_userauth.js';
 import { auditLog, verifyToken } from './_auth.js';
+import { sendMail, mailConfigured } from './_mail.js';
 
 const USER_KEY = 'data/users.json';
 const DATA_KEY = 'data/users-data.json'; // 学生个人数据同步（按用户隔离，private）
@@ -63,6 +64,9 @@ export async function onRequestPost({ request }) {
       const displayName = String(body.displayName || '').trim() || username;
       const studentId = String(body.studentId || '').trim();
       const realName = String(body.realName || '').trim().slice(0, NAME_MAX);
+      const email = String(body.email || '').trim().slice(0, 80);
+      const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (email && !EMAIL_RE.test(email)) return json({ error: '邮箱格式不正确' }, 400);
       if (!NAME_RE.test(username)) return json({ error: '用户名需 2-16 位，可用中文、字母、数字、下划线或连字符' }, 400);
       if (password.length < 6 || password.length > 64) return json({ error: '密码长度需 6-64 位' }, 400);
       if (displayName.length > NAME_MAX) return json({ error: '昵称过长（≤24 字）' }, 400);
@@ -80,6 +84,7 @@ export async function onRequestPost({ request }) {
       const { salt, hash } = hashPassword(password);
       const now = Date.now();
       const u = { username, displayName, salt, hash, createdAt: now, lastLoginAt: now };
+      if (email) u.email = email;
       if (studentId) { u.studentId = studentId; u.realName = realName; u.boundAt = now; state.studentIdIndex[studentId] = username; }
       state.users[username] = u;
       const r = await writeJsonIfMatch(USER_KEY, state, etag, 'private');
@@ -227,6 +232,7 @@ export async function onRequestPost({ request }) {
       const matched = all.filter(hit);
       const list = matched.slice(0, 100).map((u) => ({
         ...publicUser(u),
+        email: u.email || '',
         lastLoginAt: u.lastLoginAt || 0,
         pwdResetAt: u.pwdResetAt || 0,
         pwdResetBy: u.pwdResetBy || '',
@@ -257,6 +263,95 @@ export async function onRequestPost({ request }) {
           await auditLog(who.username, Number(who.role), 'user:resetPwd', target);
           return json({ ok: true, username: target });
         }
+      }
+      return json({ error: '并发冲突，请重试' }, 409);
+    }
+
+    // ── 补绑邮箱（老账号找回密码用）──
+    if (action === 'bindEmail') {
+      const who = verifyUserToken(String(body.token || ''));
+      if (!who) return json({ error: '未登录或登录已过期' }, 401);
+      const email = String(body.email || '').trim().slice(0, 80);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: '邮箱格式不正确' }, 400);
+      for (let i = 0; i < 4; i++) {
+        const { data, etag } = await readJsonWithEtagSigned(USER_KEY);
+        const state = normalizeUsersState(data);
+        const u = state.users[who.username];
+        if (!u) return json({ error: '账号不存在' }, 401);
+        u.email = email;
+        const wr = await writeJsonIfMatch(USER_KEY, state, etag, 'private');
+        if (wr.ok) {
+          await auditLog(who.username, 0, 'user:bindEmail', '学生自助绑定找回邮箱');
+          return json({ ok: true, email });
+        }
+      }
+      return json({ error: '并发冲突，请重试' }, 409);
+    }
+
+    // ── 忘记密码：发送邮箱验证码（防枚举：对外文案统一）──
+    if (action === 'forgotSend') {
+      if (!rateLimit('forgot:' + ip, 6, 60_000)) return json({ error: '请求过于频繁，请稍后再试' }, 429);
+      const username = String(body.username || '').trim();
+      if (!username) return json({ error: '请输入用户名' }, 400);
+      const RS_KEY = 'data/user-resets.json';
+      const { data } = await readJsonWithEtagSigned(USER_KEY);
+      const state = normalizeUsersState(data);
+      const u = state.users[username];
+      if (u && u.email && mailConfigured()) {
+        const rs = await readJsonWithEtagSigned(RS_KEY);
+        const rst = rs.data && rs.data.codes ? rs.data : { codes: {} };
+        const prev = rst.codes[username];
+        if (prev && Date.now() - (prev.sentAt || 0) < 60_000) return json({ error: '验证码刚发送过，请 60 秒后再试' }, 429);
+        const code = String(Math.floor(100000 + Math.random() * 900000));
+        rst.codes[username] = { code, exp: Date.now() + 10 * 60_000, tries: 0, sentAt: Date.now(), ip };
+        try { await writeJsonIfMatch(RS_KEY, rst, rs.etag, 'private'); } catch (e) { return json({ error: '验证码写入失败，请重试' }, 500); }
+        const mr = await sendMail({
+          to: u.email,
+          subject: '【机电知识库】重置密码验证码',
+          text: '你正在重置机电知识库账号「' + username + '」的密码。验证码：' + code + '（10 分钟内有效）。如非本人操作，请忽略本邮件。',
+        });
+        if (!mr.ok) return json({ error: '邮件发送失败，请联系管理员重置' }, 502);
+        return json({ ok: true, sent: true, masked: u.email.replace(/^(.).*@/, '$1***@') });
+      }
+      return json({ ok: true, sent: false, hint: '若该账号已绑定邮箱，验证码会发到绑定邮箱；未绑定或收不到，请点「联系管理员重置」' });
+    }
+
+    // ── 忘记密码：凭验证码重设 ──
+    if (action === 'forgotReset') {
+      if (!rateLimit('forgotReset:' + ip, 10, 60_000)) return json({ error: '请求过于频繁，请稍后再试' }, 429);
+      const username = String(body.username || '').trim();
+      const code = String(body.code || '').trim();
+      const password = String(body.password || '');
+      if (!username || !code) return json({ error: '请填写用户名和验证码' }, 400);
+      if (password.length < 6 || password.length > 64) return json({ error: '新密码长度需 6-64 位' }, 400);
+      const RS_KEY = 'data/user-resets.json';
+      for (let i = 0; i < 4; i++) {
+        const rs = await readJsonWithEtagSigned(RS_KEY);
+        const rst = rs.data && rs.data.codes ? rs.data : { codes: {} };
+        const rec = rst.codes[username];
+        if (!rec) return json({ error: '请先获取验证码' }, 400);
+        if (Date.now() > (rec.exp || 0)) return json({ error: '验证码已过期，请重新获取' }, 400);
+        if ((rec.tries || 0) >= 5) return json({ error: '尝试次数过多，请重新获取验证码' }, 429);
+        if (rec.code !== code) {
+          rec.tries = (rec.tries || 0) + 1;
+          try { await writeJsonIfMatch(RS_KEY, rst, rs.etag, 'private'); } catch (e) { /* 忽略 */ }
+          return json({ error: '验证码不正确' }, 400);
+        }
+        const { data, etag } = await readJsonWithEtagSigned(USER_KEY);
+        const st = normalizeUsersState(data);
+        const u = st.users[username];
+        if (!u) return json({ error: '账号不存在' }, 404);
+        const { salt, hash } = hashPassword(password);
+        u.salt = salt;
+        u.hash = hash;
+        u.pwdResetAt = Date.now();
+        u.pwdResetBy = 'self-email';
+        const wr = await writeJsonIfMatch(USER_KEY, st, etag, 'private');
+        if (!wr.ok) continue;
+        delete rst.codes[username];
+        try { await writeJsonIfMatch(RS_KEY, rst, rs.etag, 'private'); } catch (e) { /* 码残留会在 10 分钟后过期 */ }
+        await auditLog(username, 0, 'user:forgotReset', '邮箱验证码自助重置');
+        return json({ ok: true });
       }
       return json({ error: '并发冲突，请重试' }, 409);
     }
