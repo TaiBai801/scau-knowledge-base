@@ -10,17 +10,15 @@
       { t: '题库录入', h: '/admin/bank.html' },
       { t: '内容编辑', h: '/admin/content.html' },
       { t: '学长分享', h: '/admin/stories.html' },
-      { t: '更新日志', h: '/admin/changelog.html' },
-      { t: '用户管理', h: '/admin/users.html' },
-      { t: '四六级模拟', h: '/admin/cet.html' },
-      { t: '积分商城', h: '/admin/points.html' },
-      { t: '周计划审核', h: '/admin/weekplan.html' },
-      { t: '答疑坊管理', h: '/admin/qa.html' },
     ]},
     { group: '审核', items: [
       { t: '补料审核', h: '/admin/submissions.html' },
       { t: '悬赏审核', h: '/admin/bounty.html' },
       { t: '贡献者管理', h: '/admin/contributors.html' },
+      { t: '周计划审核', h: '/admin/weekplan.html' },
+      { t: '答疑坊管理', h: '/admin/qa.html' },
+      { t: '四六级模拟', h: '/admin/cet.html' },
+      { t: '积分商城', h: '/admin/points.html' },
     ]},
     { group: '数据', items: [
       { t: '数据统计', h: '/admin/stats.html' },
@@ -29,6 +27,8 @@
     ]},
     { group: '系统', items: [
       { t: '管理员管理', h: '/admin/admins.html' },
+      { t: '用户管理', h: '/admin/users.html' },
+      { t: '更新日志', h: '/admin/changelog.html' },
       { t: '任务分配表', h: '/课程任务分配表.xlsx', ext: true },
     ]},
   ];
