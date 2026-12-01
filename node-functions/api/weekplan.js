@@ -22,8 +22,6 @@ function json(data, status = 200) {
     },
   });
 }
-export function onRequestOptions() { return json({ ok: true }); }
-
 function seed() { return { plans: [], meta: { version: 1, updatedAt: Date.now() } }; }
 
 async function loadState() {

@@ -26,10 +26,6 @@ function json(data, status = 200) {
   });
 }
 
-export function onRequestOptions() {
-  return json({ ok: true });
-}
-
 // 空数据自举：COS 无 cet.json 时给合法骨架
 function seed() {
   return {

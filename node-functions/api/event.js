@@ -31,10 +31,6 @@ function json(data, status = 200) {
   });
 }
 
-export function onRequestOptions() {
-  return json({ ok: true });
-}
-
 function doneSetsOf(rec) {
   const sub = (rec && rec.submitted && typeof rec.submitted === 'object') ? rec.submitted : {};
   return Object.keys(sub).length;

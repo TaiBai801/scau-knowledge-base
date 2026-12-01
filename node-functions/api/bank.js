@@ -19,10 +19,6 @@ function json(data, status = 200) {
   });
 }
 
-export function onRequestOptions() {
-  return json({ ok: true });
-}
-
 // 校验题目字段，返回错误信息或 null
 function validateQuestion(q) {
   if (!q || typeof q !== 'object') return '题目数据非法';

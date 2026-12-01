@@ -23,10 +23,6 @@ function json(data, status = 200) {
   });
 }
 
-export function onRequestOptions() {
-  return json({ ok: true });
-}
-
 // 默认积分规则（后台可改）
 export const DEFAULT_RULES = {
   checkin_daily: { label: '每日学习打卡', points: 5, dailyCap: 1, enabled: true },

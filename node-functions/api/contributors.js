@@ -105,10 +105,6 @@ function normalizeFields(src, partial) {
   return { fields: out };
 }
 
-export function onRequestOptions() {
-  return json({ ok: true });
-}
-
 export async function onRequestPost({ request }) {
   if (!hasSecret()) return json({ error: 'COS 密钥未配置' }, 500);
   let body;

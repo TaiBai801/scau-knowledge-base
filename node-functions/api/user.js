@@ -41,10 +41,6 @@ function normalizeUsersState(raw) {
   return s;
 }
 
-export function onRequestOptions() {
-  return json({ ok: true });
-}
-
 export async function onRequestPost({ request }) {
   if (!hasSecret()) return json({ error: 'COS 密钥未配置' }, 500);
   const body = await parseBody(request);

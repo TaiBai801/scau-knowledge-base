@@ -81,10 +81,6 @@ async function writeMaterials(data) {
   return res.ok;
 }
 
-export function onRequestOptions() {
-  return json({ ok: true });
-}
-
 export async function onRequestPost({ request }) {
   if (!SECRET_ID || !SECRET_KEY) {
     return json({ error: 'COS 密钥未配置，请在 EdgeOne 环境变量中设置 COS_SECRET_ID / COS_SECRET_KEY' }, 500);

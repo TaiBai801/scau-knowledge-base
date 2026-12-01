@@ -27,10 +27,6 @@ function json(data, status = 200) {
   });
 }
 
-export function onRequestOptions() {
-  return json({ ok: true });
-}
-
 function seed() {
   return {
     schemaVersion: 2,

@@ -50,10 +50,6 @@ function approvedList(state, fp) {
   return list.map((r) => publicItem(r, fp));
 }
 
-export function onRequestOptions() {
-  return json({ ok: true });
-}
-
 export async function onRequestGet({ request }) {
   const fp = new URL(request.url).searchParams.get('fp') || '';
   const state = (await readJson(DATA_KEY)) || fresh();
