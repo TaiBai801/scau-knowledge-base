@@ -3,24 +3,26 @@
 // 依赖：./userauth.js（状态管理）
 // 事件：authed（登录/注册成功，参数 user）、logged-out（登出完成）
 import { ref, computed } from 'vue'
-import { userAuth, restoreUser, loginUser, registerUser, logoutUser, sendForgotCode, resetPasswordByCode } from './userauth.js'
+import { userAuth, restoreUser, loginUser, registerUser, logoutUser, changePassword } from './userauth.js'
 import ArBtn from './components/ArBtn.vue'
 
 const emit = defineEmits(['authed', 'logged-out'])
 
-const mode = ref('login') // login | register | forgot
+const mode = ref('login') // login | register
 const username = ref('')
 const password = ref('')
 const password2 = ref('') // 注册模式：二次确认
 const displayName = ref('')
 const studentId = ref('')
-const email = ref('') // 注册/找回密码用
-const forgotCode = ref('')
-const forgotSent = ref(false)
-const forgotHint = ref('')
-const codeSending = ref(false)
 const submitting = ref(false)
 const formError = ref('')
+// 修改密码（已登录态）
+const showPwd = ref(false)
+const oldPwd = ref('')
+const newPwd = ref('')
+const newPwd2 = ref('')
+const pwdErr = ref('')
+const pwdMsg = ref('')
 
 const user = computed(() => userAuth.user)
 const ready = computed(() => userAuth.ready)
@@ -46,27 +48,6 @@ async function submit() {
   formError.value = ''
   const u = username.value.trim()
   const p = password.value
-  // ── 忘记密码：凭邮箱验证码重设 ──
-  if (mode.value === 'forgot') {
-    if (!u || !forgotCode.value.trim()) { formError.value = '请填写用户名和验证码'; return }
-    if (p.length < 6) { formError.value = '新密码至少 6 位'; return }
-    submitting.value = true
-    try {
-      await resetPasswordByCode(u, forgotCode.value.trim(), p)
-      password.value = ''
-      forgotCode.value = ''
-      forgotSent.value = false
-      forgotHint.value = ''
-      mode.value = 'login'
-      formError.value = ''
-      forgotHint.value = '✓ 密码已重置，请用新密码登录'
-    } catch (e) {
-      formError.value = e.message || '重置失败'
-    } finally {
-      submitting.value = false
-    }
-    return
-  }
   if (!u || !p) { formError.value = '请输入账号和密码'; return }
   if (mode.value === 'register') {
     if (p.length < 6) { formError.value = '密码至少 6 位'; return }
@@ -76,7 +57,7 @@ async function submit() {
   try {
     const user = mode.value === 'login'
       ? await loginUser(u, p)
-      : await registerUser(u, p, displayName.value.trim(), studentId.value.trim(), '', email.value.trim())
+      : await registerUser(u, p, displayName.value.trim(), studentId.value.trim())
     password.value = ''
     password2.value = ''
     emit('authed', user)
@@ -87,32 +68,32 @@ async function submit() {
   }
 }
 
-// 忘记密码：发送邮箱验证码
-async function sendCode() {
-  const u = username.value.trim()
-  if (!u) { formError.value = '请先填写用户名'; return }
-  codeSending.value = true
-  formError.value = ''
-  forgotHint.value = ''
-  try {
-    const d = await sendForgotCode(u)
-    forgotSent.value = true
-    forgotHint.value = d.sent
-      ? ('验证码已发送至 ' + (d.masked || '绑定邮箱') + '，10 分钟内有效')
-      : (d.hint || '若该账号已绑定邮箱，验证码会发送到绑定邮箱')
-  } catch (e) {
-    formError.value = e.message || '发送失败，请稍后再试'
-  } finally {
-    codeSending.value = false
-  }
-}
-
 // 切换模式时清掉确认框与错误
 function switchMode(m) {
   mode.value = m
   formError.value = ''
   password2.value = ''
-  forgotHint.value = ''
+}
+
+async function submitPwd() {
+  pwdErr.value = ''
+  pwdMsg.value = ''
+  if (!oldPwd.value) { pwdErr.value = '请输入原密码'; return }
+  if (newPwd.value.length < 6) { pwdErr.value = '新密码至少 6 位'; return }
+  if (newPwd.value !== newPwd2.value) { pwdErr.value = '两次新密码不一致'; return }
+  submitting.value = true
+  try {
+    await changePassword(oldPwd.value, newPwd.value)
+    pwdMsg.value = '✓ 密码已修改，下次登录请用新密码'
+    oldPwd.value = ''
+    newPwd.value = ''
+    newPwd2.value = ''
+    setTimeout(() => { showPwd.value = false; pwdMsg.value = '' }, 2000)
+  } catch (e) {
+    pwdErr.value = e.message || '修改失败，请稍后再试'
+  } finally {
+    submitting.value = false
+  }
 }
 
 function doLogout() {
@@ -132,7 +113,16 @@ function doLogout() {
         <div class="au-user-name">{{ user.displayName || user.username }}</div>
         <div class="au-user-sub">已登录 · 打卡数据将同步云端</div>
       </div>
+      <ArBtn variant="ghost" size="sm" @click="showPwd = !showPwd">{{ showPwd ? '收起' : '修改密码' }}</ArBtn>
       <ArBtn variant="ghost" size="sm" class="au-logout" @click="doLogout">退出登录</ArBtn>
+    </div>
+    <div v-if="user && showPwd" class="au-pwd">
+      <div class="au-field"><input v-model="oldPwd" type="password" placeholder="原密码" maxlength="64"></div>
+      <div class="au-field"><input v-model="newPwd" type="password" placeholder="新密码（至少 6 位）" maxlength="64"></div>
+      <div class="au-field"><input v-model="newPwd2" type="password" placeholder="确认新密码" maxlength="64" @keyup.enter="submitPwd"></div>
+      <div v-if="pwdErr" class="au-error">{{ pwdErr }}</div>
+      <div v-if="pwdMsg" class="au-hint au-hint-ok">{{ pwdMsg }}</div>
+      <ArBtn variant="primary" size="sm" style="width:100%" :loading="submitting" @click="submitPwd">保存新密码</ArBtn>
     </div>
 
     <!-- 未登录：登录/注册表单 -->
@@ -140,17 +130,11 @@ function doLogout() {
       <div class="au-tabs">
         <button :class="{ active: mode === 'login' }" @click="switchMode('login')">登录</button>
         <button :class="{ active: mode === 'register' }" @click="switchMode('register')">注册</button>
-        <button :class="{ active: mode === 'forgot' }" @click="switchMode('forgot')">忘记密码</button>
       </div>
 
       <div class="au-field">
         <input v-model.trim="username" type="text" :placeholder="mode === 'register' ? '用户名（2-16 位，可用中文）' : '用户名'" maxlength="16" @keyup.enter="submit">
       </div>
-      <div v-if="mode === 'forgot'" class="au-field" style="display:flex;gap:8px;align-items:center">
-        <input v-model.trim="forgotCode" type="text" placeholder="6 位邮箱验证码" maxlength="6" inputmode="numeric" style="flex:1" @keyup.enter="submit">
-        <ArBtn variant="ghost" size="sm" :loading="codeSending" @click="sendCode">{{ forgotSent ? '重发' : '发送验证码' }}</ArBtn>
-      </div>
-      <div v-if="mode === 'forgot' && forgotHint" class="au-hint" style="margin:-4px 0 10px">{{ forgotHint }}</div>
       <div v-if="mode === 'register'" class="au-field">
         <input v-model.trim="displayName" type="text" placeholder="昵称（选填，默认用用户名）" maxlength="24">
       </div>
@@ -165,11 +149,8 @@ function doLogout() {
         >
         <div v-if="studentIdError" class="au-hint au-hint-bad">{{ studentIdError }}</div>
       </div>
-      <div v-if="mode === 'register'" class="au-field">
-        <input v-model.trim="email" type="email" placeholder="邮箱（选填，忘记密码时用于找回）" maxlength="80">
-      </div>
       <div class="au-field">
-        <input v-model="password" type="password" :placeholder="mode === 'register' ? '设置密码（至少 6 位）' : (mode === 'forgot' ? '设置新密码（至少 6 位）' : '密码')" maxlength="64" @keyup.enter="submit">
+        <input v-model="password" type="password" :placeholder="mode === 'register' ? '设置密码（至少 6 位）' : '密码'" maxlength="64" @keyup.enter="submit">
       </div>
       <div v-if="mode === 'register'" class="au-field">
         <input
@@ -187,10 +168,9 @@ function doLogout() {
       <div v-if="formError" class="au-error">{{ formError }}</div>
 
       <ArBtn variant="primary" size="md" class="au-submit" style="width:100%" :loading="submitting" :disabled="!ready" @click="submit">
-        {{ mode === 'login' ? '登录' : mode === 'register' ? '注册并登录' : '重置密码' }}
+        {{ mode === 'login' ? '登录' : '注册并登录' }}
       </ArBtn>
       <div class="au-tip">密码经 scrypt 加盐哈希后存储，平台不保存明文。</div>
-      <div v-if="mode === 'forgot'" class="au-tip">收不到验证码？可在登录后请管理员在后台直接重置密码。</div>
     </div>
   </div>
 </template>
@@ -215,6 +195,7 @@ function doLogout() {
 
 /* 未登录表单 */
 .au-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+.au-pwd { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
 .au-tabs button {
   flex: 1; padding: 8px 0; border-radius: 8px; border: 1px solid var(--line);
   background: var(--bg-warm); color: var(--text-muted);

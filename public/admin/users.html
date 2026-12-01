@@ -105,7 +105,7 @@ function render(list){
     if(u.studentId) tags+='<span class="tag">已绑 '+esc(u.studentId)+'</span>';
     else tags+='<span class="tag warn">未绑学号</span>';
     return '<tr><td><b>'+esc(u.username)+'</b>'+(u.displayName&&u.displayName!==u.username?'<div class="hint">'+esc(u.displayName)+'</div>':'')+'</td>'+
-      '<td>'+esc(u.realName||'—')+tags+(u.email?'<div class="hint">'+esc(u.email)+'</div>':'<div class="hint" style="color:#C2410C">未绑邮箱</div>')+'</td>'+
+      '<td>'+esc(u.realName||'—')+tags+'</td>'+
       '<td>'+fmtTime(u.createdAt)+'</td>'+
       '<td>'+fmtTime(u.lastLoginAt)+'</td>'+
       '<td>'+fmtTime(u.pwdResetAt)+(u.pwdResetBy?'<div class="hint">by '+esc(u.pwdResetBy)+'</div>':'')+'</td>'+
