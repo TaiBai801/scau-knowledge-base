@@ -30,7 +30,7 @@ const DATA_KEY = 'data/leaderboard.json';
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_REPORTS = 2000; // 上报存档上限，超出按时间淘汰最旧
 
-export async function onRequestPost({ request }) {
+export async function handle(request) {
   if (!hasSecret()) return json({ error: 'COS 密钥未配置' }, 500);
   const body = await parseBody(request);
   if (!body) return json({ error: '请求体不是合法 JSON' }, 400);

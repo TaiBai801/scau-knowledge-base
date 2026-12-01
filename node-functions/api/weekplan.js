@@ -58,7 +58,7 @@ function inWindow(weekStart, date) {
   return d >= s && d < s + 28 * 86400000;
 }
 
-export async function onRequestPost({ request }) {
+export async function handle(request) {
   if (!hasSecret()) return json({ error: 'COS 密钥未配置' }, 500);
   try {
     const body = await request.json();

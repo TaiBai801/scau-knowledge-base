@@ -105,7 +105,7 @@ function normalizeFields(src, partial) {
   return { fields: out };
 }
 
-export async function onRequestPost({ request }) {
+export async function handle(request) {
   if (!hasSecret()) return json({ error: 'COS 密钥未配置' }, 500);
   let body;
   try { body = await request.json(); } catch (e) { return json({ error: '请求体不是合法 JSON' }, 400); }

@@ -47,7 +47,7 @@ async function mutate(fn) {
   return { error: '写入冲突，请重试', conflict: true };
 }
 
-export async function onRequestPost({ request }) {
+export async function handle(request) {
   if (!hasSecret()) return json({ error: 'COS 密钥未配置' }, 500);
   try {
     const body = await request.json();

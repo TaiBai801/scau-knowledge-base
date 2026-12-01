@@ -31,7 +31,7 @@ function validateQuestion(q) {
   return null;
 }
 
-export async function onRequestPost({ request }) {
+export async function handle(request) {
   if (!hasSecret()) {
     return json({ error: 'COS 密钥未配置，请在 EdgeOne 环境变量中设置 COS_SECRET_ID / COS_SECRET_KEY' }, 500);
   }

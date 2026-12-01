@@ -81,7 +81,7 @@ function adminItem(r) {
   };
 }
 
-export async function onRequestPost({ request }) {
+export async function handle(request) {
   if (!hasSecret()) return json({ error: 'COS 密钥未配置' }, 500);
   let body;
   try {

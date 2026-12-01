@@ -50,13 +50,13 @@ function approvedList(state, fp) {
   return list.map((r) => publicItem(r, fp));
 }
 
-export async function onRequestGet({ request }) {
+export async function handleGet(request) {
   const fp = new URL(request.url).searchParams.get('fp') || '';
   const state = (await readJson(DATA_KEY)) || fresh();
   return json({ items: approvedList(state, fp) });
 }
 
-export async function onRequestPost({ request }) {
+export async function handle(request) {
   if (!hasSecret()) return json({ error: 'COS 密钥未配置' }, 500);
   try {
     const body = await request.json();

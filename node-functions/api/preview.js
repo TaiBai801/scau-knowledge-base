@@ -18,7 +18,7 @@ function json(data, status = 200) {
   });
 }
 
-export async function onRequestGet({ request }) {
+export async function handleGet(request) {
   const url = new URL(request.url);
   const key = (url.searchParams.get('key') || '').trim();
 
