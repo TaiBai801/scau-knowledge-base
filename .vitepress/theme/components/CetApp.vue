@@ -522,6 +522,10 @@ function showAnswer(v) {
 
       <!-- 当前分区题目 -->
       <div v-for="q in curQs" :key="q.id" class="cet-q">
+        <details v-if="q.passage" class="cet-passage">
+          <summary>📖 阅读原文（点击展开 / 收起）</summary>
+          <div class="cet-passage-body">{{ q.passage }}</div>
+        </details>
         <p class="cet-q-stem">
           <ArBadge tone="info">{{ TYPE_LABEL[q.type] }}</ArBadge>
           <ArBadge tone="neutral">{{ q.score }} 分</ArBadge>
@@ -681,6 +685,9 @@ function showAnswer(v) {
 .cet-run-timer.danger { color: var(--color-danger); }
 .cet-secbar { display: flex; gap: 8px; margin-bottom: 14px; }
 .cet-run-audio { width: 100%; margin: 0 0 14px; }
+.cet-passage { margin: 0 0 12px; border: 1px solid var(--line); border-radius: 10px; background: #FAF8F4; }
+.cet-passage summary { cursor: pointer; padding: 8px 12px; font-size: 0.85rem; font-weight: 600; color: var(--brand); }
+.cet-passage-body { max-height: 420px; overflow-y: auto; padding: 2px 14px 12px; font-size: 0.88rem; line-height: 1.8; white-space: pre-wrap; color: var(--text-body); }
 .cet-secbtn {
   flex: 1; padding: 8px 0; border-radius: 8px; border: 1px solid var(--line);
   background: var(--bg-card); cursor: pointer; font-family: inherit; font-size: 0.82rem;
