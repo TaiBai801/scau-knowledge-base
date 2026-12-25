@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="200" viewBox="0 0 440 200">
+  <rect width="440" height="200" fill="#ffffff"/>
+  <g stroke="#9ca3af" stroke-width="1.2" fill="none">
+    <line x1="40" y1="170" x2="415" y2="170"/>
+    <line x1="40" y1="170" x2="40" y2="20"/>
+    <line x1="160" y1="30" x2="160" y2="175" stroke-dasharray="4 4"/>
+    <line x1="40" y1="40" x2="415" y2="40" stroke-dasharray="4 4"/>
+  </g>
+  <path d="M40 165 L160 165 C210 165 215 42 300 42 C350 42 370 42 410 42" stroke="#2563eb" stroke-width="3" fill="none"/>
+  <g fill="#1f2937" font-family="Arial, sans-serif" font-size="14">
+    <text x="16" y="45">Us</text>
+    <text x="14" y="170">0</text>
+    <text x="155" y="190">t1</text>
+    <text x="405" y="190">t</text>
+    <text x="285" y="32">uC(t)</text>
+  </g>
+</svg>

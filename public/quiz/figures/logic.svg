@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="200" viewBox="0 0 440 200">
+  <rect width="440" height="200" fill="#ffffff"/>
+  <g stroke="#1f2937" stroke-width="2" fill="none">
+    <path d="M110 40 L160 40 A35 35 0 0 1 160 110 L110 110 Z" fill="#fff"/>
+    <circle cx="200" cy="75" r="5" fill="#fff"/>
+    <line x1="40" y1="55" x2="110" y2="55"/>
+    <line x1="40" y1="95" x2="110" y2="95"/>
+    <line x1="205" y1="75" x2="280" y2="75"/>
+    <path d="M280 40 L320 40 A35 35 0 0 1 320 110 L280 110 Z" fill="#fff"/>
+    <circle cx="360" cy="75" r="5" fill="#fff"/>
+    <line x1="365" y1="75" x2="410" y2="75"/>
+    <circle cx="240" cy="75" r="4" fill="#1f2937"/>
+    <line x1="240" y1="75" x2="240" y2="145"/>
+    <line x1="240" y1="145" x2="265" y2="145"/>
+    <line x1="265" y1="145" x2="265" y2="95"/>
+    <line x1="265" y1="95" x2="280" y2="95"/>
+  </g>
+  <g fill="#1f2937" font-family="Arial, sans-serif" font-size="15">
+    <text x="20" y="60">A</text>
+    <text x="20" y="100">B</text>
+    <text x="135" y="80">1</text>
+    <text x="305" y="80">2</text>
+    <text x="398" y="65">Y</text>
+  </g>
+</svg>

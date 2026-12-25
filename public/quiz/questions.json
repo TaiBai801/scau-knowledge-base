@@ -1,0 +1,921 @@
+[
+  {
+    "id": "MD-001",
+    "course": "模拟电子技术",
+    "chapter": "第2章 集成运算放大器",
+    "point": "反相比例运算",
+    "type": "single",
+    "difficulty": 1,
+    "stem": "如图所示反相比例放大电路中，$R_1=10\\,\\text{k}\\Omega$，$R_f=100\\,\\text{k}\\Omega$，则闭环电压增益 $A_{uf}=u_o/u_i$ 为（ ）。",
+    "image": "figures/opamp.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "$+10$"
+      },
+      {
+        "key": "B",
+        "text": "$-10$"
+      },
+      {
+        "key": "C",
+        "text": "$-11$"
+      },
+      {
+        "key": "D",
+        "text": "$+11$"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "反相比例放大器满足 $A_{uf}=-R_f/R_1=-100/10=-10$。同相端接地构成虚地，反馈电阻 $R_f$ 引入并联负反馈。",
+    "score": 5
+  },
+  {
+    "id": "MD-002",
+    "course": "模拟电子技术",
+    "chapter": "第1章 半导体器件基础",
+    "point": "二极管单向导电性",
+    "type": "single",
+    "difficulty": 1,
+    "stem": "硅二极管在室温下正向导通时，其正向压降通常约为（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "$0.2\\,\\text{V}$"
+      },
+      {
+        "key": "B",
+        "text": "$0.7\\,\\text{V}$"
+      },
+      {
+        "key": "C",
+        "text": "$1.5\\,\\text{V}$"
+      },
+      {
+        "key": "D",
+        "text": "$0\\,\\text{V}$"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "硅二极管死区电压约 $0.5\\,\\text{V}$，导通压降约 $0.6\\sim0.8\\,\\text{V}$（通常取 $0.7\\,\\text{V}$）；锗管约为 $0.2\\,\\text{V}$。",
+    "score": 5
+  },
+  {
+    "id": "MD-003",
+    "course": "模拟电子技术",
+    "chapter": "第3章 放大电路基础",
+    "point": "共射放大电路",
+    "type": "single",
+    "difficulty": 2,
+    "stem": "固定偏置共射极放大电路中，若静态工作点 $I_{CQ}$ 设置过高，最容易出现（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "截止失真（顶部削波）"
+      },
+      {
+        "key": "B",
+        "text": "饱和失真（底部削波）"
+      },
+      {
+        "key": "C",
+        "text": "交越失真"
+      },
+      {
+        "key": "D",
+        "text": "频率失真"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "$I_{CQ}$ 过大使 $U_{CEQ}=U_{CC}-I_{CQ}R_C$ 过小，Q 点靠近饱和区，输入信号负半周使管子进入饱和区，产生底部（饱和）失真。",
+    "score": 5
+  },
+  {
+    "id": "MD-004",
+    "course": "模拟电子技术",
+    "chapter": "第5章 反馈放大电路",
+    "point": "负反馈类型判断",
+    "type": "multi",
+    "difficulty": 2,
+    "stem": "关于负反馈对放大电路性能的影响，下列说法正确的有（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "提高增益的稳定性"
+      },
+      {
+        "key": "B",
+        "text": "减小非线性失真"
+      },
+      {
+        "key": "C",
+        "text": "扩展通频带"
+      },
+      {
+        "key": "D",
+        "text": "一定提高电压增益"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "analysis": "负反馈以降低闭环增益为代价，换取增益稳定性提高、非线性失真减小、频带展宽。串联负反馈提高输入电阻，并联负反馈降低输入电阻。",
+    "score": 8
+  },
+  {
+    "id": "MD-005",
+    "course": "模拟电子技术",
+    "chapter": "第4章 差动放大电路",
+    "point": "差模与共模",
+    "type": "multi",
+    "difficulty": 2,
+    "stem": "理想差动放大电路能够有效抑制下列哪些信号或干扰的影响？（多选）",
+    "options": [
+      {
+        "key": "A",
+        "text": "共模信号"
+      },
+      {
+        "key": "B",
+        "text": "温度变化引起的零点漂移（等效共模干扰）"
+      },
+      {
+        "key": "C",
+        "text": "两输入端同相叠加的干扰电压"
+      },
+      {
+        "key": "D",
+        "text": "纯差模有用信号"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "analysis": "差动放大电路抑制共模信号，而温度零点漂移和两输入端同相干扰都属于共模成分；差模有用信号则被正常放大，不被抑制。",
+    "score": 8
+  },
+  {
+    "id": "MD-006",
+    "course": "模拟电子技术",
+    "chapter": "第6章 信号运算与滤波",
+    "point": "积分运算电路",
+    "type": "judge",
+    "difficulty": 1,
+    "stem": "在反相积分运算电路中，若反馈电阻改为电容、输入电阻保持为电阻 $R$，则输出电压与输入电压成积分关系。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "analysis": "反相积分电路中电容作反馈元件，$u_o(t)=-\\frac{1}{RC}\\int u_i(t)\\,\\text{d}t+u_o(0)$。若把反馈换成电感才构成微分关系的一种形式。",
+    "score": 4
+  },
+  {
+    "id": "MD-007",
+    "course": "模拟电子技术",
+    "chapter": "第1章 半导体器件基础",
+    "point": "二极管伏安特性",
+    "type": "blank",
+    "difficulty": 1,
+    "stem": "二极管的反向饱和电流 $I_S$ 主要受温度影响：温度每升高 $10^{\\circ}\\text{C}$，$I_S$ 大约增大（ ）倍。",
+    "answer": [
+      "1",
+      "一倍"
+    ],
+    "analysis": "经验规律：温度每升高 $10^{\\circ}\\text{C}$，反向饱和电流约增大一倍；温度每升高 $1^{\\circ}\\text{C}$，正向压降约减小 $2\\sim2.5\\,\\text{mV}$。",
+    "score": 4
+  },
+  {
+    "id": "MD-008",
+    "course": "模拟电子技术",
+    "chapter": "第3章 放大电路基础",
+    "point": "静态工作点估算",
+    "type": "blank",
+    "difficulty": 2,
+    "stem": "固定偏置共射电路中 $U_{CC}=12\\,\\text{V}$，$R_b=300\\,\\text{k}\\Omega$，$U_{BEQ}=0.7\\,\\text{V}$，则基极静态电流 $I_{BQ}=\\underline{\\quad}\\,\\mu\\text{A}$（保留整数）。",
+    "answer": [
+      "38",
+      "37.7",
+      "38μA",
+      "38uA"
+    ],
+    "analysis": "$I_{BQ}=(U_{CC}-U_{BEQ})/R_b=(12-0.7)/300\\,\\text{k}\\Omega\\approx37.7\\,\\mu\\text{A}\\approx38\\,\\mu\\text{A}$。注意填空若只填数字按数值匹配，单位已在题干给出。",
+    "score": 5
+  },
+  {
+    "id": "MD-009",
+    "course": "模拟电子技术",
+    "chapter": "第2章 集成运算放大器",
+    "point": "加减运算电路",
+    "type": "essay",
+    "difficulty": 3,
+    "stem": "某反相加法器有三个输入支路，电阻分别为 $R_1=10\\,\\text{k}\\Omega$、$R_2=20\\,\\text{k}\\Omega$、$R_3=20\\,\\text{k}\\Omega$，反馈电阻 $R_f=100\\,\\text{k}\\Omega$，输入电压分别为 $u_{i1}=0.2\\,\\text{V}$，$u_{i2}=-0.1\\,\\text{V}$，$u_{i3}=0.3\\,\\text{V}$。求输出电压 $u_o$ 并写出推导过程。",
+    "answer": "u_o = -3 V",
+    "analysis": "反相加法器由虚短、虚地可得输出电流等于各支路输入电流之和经反馈电阻转换：\n\n$$u_o=-R_f\\left(\\frac{u_{i1}}{R_1}+\\frac{u_{i2}}{R_2}+\\frac{u_{i3}}{R_3}\\right)=-100\\left(\\frac{0.2}{10}+\\frac{-0.1}{20}+\\frac{0.3}{20}\\right)=-100(0.02-0.005+0.015)=-3\\,\\text{V}$$\n\n【评分点】写出虚地条件或叠加原理（4分）；三项电流求和符号处理正确（5分）；最终数值 $-3\\,\\text{V}$ 正确（6分）。",
+    "score": 15
+  },
+  {
+    "id": "SZ-001",
+    "course": "数字电子技术",
+    "chapter": "第2章 门电路",
+    "point": "与非门逻辑",
+    "type": "single",
+    "difficulty": 1,
+    "stem": "如图所示逻辑电路由两级二输入与非门构成，其输出逻辑表达式 $Y$ 为（ ）。",
+    "image": "figures/logic.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "$Y=\\overline{AB}$"
+      },
+      {
+        "key": "B",
+        "text": "$Y=AB$"
+      },
+      {
+        "key": "C",
+        "text": "$Y=A+B$"
+      },
+      {
+        "key": "D",
+        "text": "$Y=\\overline{A+B}$"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "第一级二输入与非门输出 $X=\\overline{AB}$；第二级与非门的两个输入端并接（构成非门），故 $Y=\\overline{X\\cdot X}=\\overline{X}=AB$。",
+    "score": 5
+  },
+  {
+    "id": "SZ-002",
+    "course": "数字电子技术",
+    "chapter": "第1章 数制与编码",
+    "point": "进制转换",
+    "type": "single",
+    "difficulty": 1,
+    "stem": "十进制数 $(107)_{10}$ 对应的二进制数与十六进制数分别为（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "$1101011$ 和 $6B$"
+      },
+      {
+        "key": "B",
+        "text": "$1101010$ 和 $6A$"
+      },
+      {
+        "key": "C",
+        "text": "$1110101$ 和 $75$"
+      },
+      {
+        "key": "D",
+        "text": "$1101101$ 和 $6D$"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "$107=64+32+8+2+1=(1101011)_2$；$6\\times16+11=107$，故十六进制为 $6B$。",
+    "score": 5
+  },
+  {
+    "id": "SZ-003",
+    "course": "数字电子技术",
+    "chapter": "第4章 组合逻辑电路",
+    "point": "竞争冒险",
+    "type": "single",
+    "difficulty": 2,
+    "stem": "消除组合逻辑电路中竞争冒险的方法不包括（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "接入滤波电容"
+      },
+      {
+        "key": "B",
+        "text": "引入选通脉冲"
+      },
+      {
+        "key": "C",
+        "text": "修改逻辑设计增加冗余项"
+      },
+      {
+        "key": "D",
+        "text": "提高电源电压以消除所有延迟"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "analysis": "常用消险方法：加滤波电容吸收尖峰、加选通脉冲避开转换期、增加冗余项消除互补变量相与/相或项。提高电源电压不能从根本上消除门延迟。",
+    "score": 5
+  },
+  {
+    "id": "SZ-004",
+    "course": "数字电子技术",
+    "chapter": "第5章 触发器",
+    "point": "触发器特性方程",
+    "type": "multi",
+    "difficulty": 2,
+    "stem": "关于常见触发器的特性方程，下列对应正确的有（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "JK 触发器：$Q^{n+1}=J\\overline{Q^n}+\\overline{K}Q^n$"
+      },
+      {
+        "key": "B",
+        "text": "D 触发器：$Q^{n+1}=D$"
+      },
+      {
+        "key": "C",
+        "text": "T 触发器（$T=1$ 时）：$Q^{n+1}=Q^n$"
+      },
+      {
+        "key": "D",
+        "text": "RS 触发器约束条件：$RS=0$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "analysis": "T 触发器 $Q^{n+1}=T\\oplus Q^n$，当 $T=1$ 时 $Q^{n+1}=\\overline{Q^n}$（翻转），故 C 错误。基本 RS 触发器需满足 $RS=0$ 避免不定态。",
+    "score": 8
+  },
+  {
+    "id": "SZ-005",
+    "course": "数字电子技术",
+    "chapter": "第6章 时序逻辑电路",
+    "point": "计数器进制",
+    "type": "multi",
+    "difficulty": 2,
+    "stem": "用 3 位二进制异步加法计数器构成模值计数，下列说法正确的有（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "最多可构成模 8 计数器"
+      },
+      {
+        "key": "B",
+        "text": "构成模 5 计数器至少需要 3 个触发器"
+      },
+      {
+        "key": "C",
+        "text": "3 个触发器状态数最多为 6 个"
+      },
+      {
+        "key": "D",
+        "text": "可采用反馈清零法实现任意小于最大模值的计数"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "analysis": "$n$ 个触发器最多有 $2^n$ 个稳定状态。$2^2=4<5\\le 8=2^3$，故模 5 至少需 3 个触发器，最大模值为 8，C 错。",
+    "score": 8
+  },
+  {
+    "id": "SZ-006",
+    "course": "数字电子技术",
+    "chapter": "第1章 数制与编码",
+    "point": "8421BCD码",
+    "type": "judge",
+    "difficulty": 1,
+    "stem": "8421BCD 码 $(1001\\,1000)_{\\text{BCD}}$ 表示的十进制数是 152。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "analysis": "BCD 码每 4 位对应一位十进制数：$1001=9$，$1000=8$，故为 $(98)_{10}$；152 的 BCD 码是 $0001\\,0101\\,0010$。",
+    "score": 4
+  },
+  {
+    "id": "SZ-007",
+    "course": "数字电子技术",
+    "chapter": "第3章 逻辑代数基础",
+    "point": "逻辑代数化简",
+    "type": "blank",
+    "difficulty": 2,
+    "stem": "逻辑函数 $Y=A\\overline{B}+AB$ 化简为最简与或式后的结果为 $\\underline{\\quad}$。",
+    "answer": "A",
+    "analysis": "由分配律 $Y=A(\\overline{B}+B)=A\\cdot1=A$。",
+    "score": 4
+  },
+  {
+    "id": "SZ-008",
+    "course": "数字电子技术",
+    "chapter": "第3章 逻辑代数基础",
+    "point": "摩根定律",
+    "type": "blank",
+    "difficulty": 1,
+    "stem": "根据摩根定律，$\\overline{A+B}$ 等于 $\\underline{\\quad}$（用 $\\overline{A}$、$\\overline{B}$ 与运算符号表示，非号写作 ~，如 ~A·~B）。",
+    "answer": [
+      "~A·~B",
+      "~A*~B",
+      "~A~B"
+    ],
+    "analysis": "摩根定律：$\\overline{A+B}=\\overline{A}\\cdot\\overline{B}$，即 $\\overline{AB}=\\overline{A}+\\overline{B}$。",
+    "score": 4
+  },
+  {
+    "id": "SZ-009",
+    "course": "数字电子技术",
+    "chapter": "第6章 时序逻辑电路",
+    "point": "74LS161计数器",
+    "type": "essay",
+    "difficulty": 3,
+    "stem": "用同步十六进制计数器 74LS161（同步置数控制端 $\\overline{LD}$，进位输出 $CO=ET\\cdot Q_3Q_2Q_1Q_0$）设计一个模 12 计数器。要求写出反馈置数状态、反馈逻辑表达式，并说明清零法与置数法的区别。",
+    "answer": "置数法：CO=1 时预置 D3D2D1D0=0100，反馈 LD' = CO'（或 Q3Q2 与非门译码等效方案）。",
+    "analysis": "方案一（利用进位输出 CO）：$CO=1$ 对应状态 $1111$，下一拍置入初值 $M=16-12=4=(0100)_2$，故 $D_3D_2D_1D_0=0100$，$\\overline{LD}=\\overline{CO}$。\n\n方案二（状态译码置数）：从 $0000$ 计到 $1011$（第11态）时使 $\\overline{LD}$ 有效，反馈 $\\overline{LD}=\\overline{Q_3Q_1Q_0}$，预置数 $0000$。\n\n【评分点】同步置数在 CP 上升沿生效、异步清零立即生效的区别说明清楚；置数初值计算正确。",
+    "score": 15
+  },
+  {
+    "id": "XH-001",
+    "course": "信号与系统",
+    "chapter": "第1章 信号与系统概念",
+    "point": "周期信号判别",
+    "type": "single",
+    "difficulty": 1,
+    "stem": "信号 $x(t)=\\cos(3t)+\\sin(5t)$ 的最小正周期为（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "$2\\pi$"
+      },
+      {
+        "key": "B",
+        "text": "$\\pi$"
+      },
+      {
+        "key": "C",
+        "text": "$\\frac{2\\pi}{15}$"
+      },
+      {
+        "key": "D",
+        "text": "非周期信号"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "analysis": "两分量角频率 $\\omega_1=3$，$\\omega_2=5$，均为有理数比（$3/5$），周期 $T_1=2\\pi/3$，$T_2=2\\pi/5$，最小公倍数 $T=2\\pi$。",
+    "score": 5
+  },
+  {
+    "id": "XH-002",
+    "course": "信号与系统",
+    "chapter": "第2章 连续时间系统时域分析",
+    "point": "冲激响应卷积",
+    "type": "single",
+    "difficulty": 2,
+    "stem": "LTI 系统的冲激响应为 $h(t)=e^{-2t}u(t)$，激励 $x(t)=u(t)$，则零状态响应 $y(t)$ 为（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "$e^{-2t}u(t)$"
+      },
+      {
+        "key": "B",
+        "text": "$\\frac{1}{2}(1-e^{-2t})u(t)$"
+      },
+      {
+        "key": "C",
+        "text": "$(1-e^{-2t})u(t)$"
+      },
+      {
+        "key": "D",
+        "text": "$2e^{-2t}u(t)$"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "阶跃响应是冲激响应的积分：$y(t)=\\int_0^t e^{-2\\tau}\\,\\text{d}\\tau=\\frac{1}{2}(1-e^{-2t})$（$t\\ge0$）。",
+    "score": 5
+  },
+  {
+    "id": "XH-003",
+    "course": "信号与系统",
+    "chapter": "第3章 傅里叶变换",
+    "point": "傅里叶变换性质",
+    "type": "single",
+    "difficulty": 2,
+    "stem": "已知 $x(t)\\leftrightarrow X(j\\omega)$，则 $x(2t)$ 的傅里叶变换为（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "$2X(j2\\omega)$"
+      },
+      {
+        "key": "B",
+        "text": "$\\frac{1}{2}X\\left(j\\frac{\\omega}{2}\\right)$"
+      },
+      {
+        "key": "C",
+        "text": "$\\frac{1}{2}X(j2\\omega)$"
+      },
+      {
+        "key": "D",
+        "text": "$X\\left(j\\frac{\\omega}{2}\\right)$"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "尺度变换性质：$x(at)\\leftrightarrow\\frac{1}{|a|}X\\left(j\\frac{\\omega}{a}\\right)$，$a=2$ 时频域压缩一半、幅度减半。",
+    "score": 5
+  },
+  {
+    "id": "XH-004",
+    "course": "信号与系统",
+    "chapter": "第4章 拉普拉斯变换",
+    "point": "拉氏变换收敛域",
+    "type": "multi",
+    "difficulty": 2,
+    "stem": "关于拉普拉斯变换，下列说法正确的有（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "单边拉氏变换适合分析具有初始状态的因果系统"
+      },
+      {
+        "key": "B",
+        "text": "系统函数 $H(s)$ 的极点全部位于左半平面时系统稳定"
+      },
+      {
+        "key": "C",
+        "text": "$\\mathcal{L}\\{u(t)\\}=1/s$，收敛域为 $\\text{Re}(s)>0$"
+      },
+      {
+        "key": "D",
+        "text": "拉氏变换不能分析非因果信号"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "analysis": "双边拉氏变换可分析双边/非因果信号，只需收敛域包含 $j\\omega$ 轴；D 错。因果系统稳定充要条件：全部极点严格位于左半平面（虚轴上无极点）。",
+    "score": 8
+  },
+  {
+    "id": "XH-005",
+    "course": "信号与系统",
+    "chapter": "第3章 傅里叶变换",
+    "point": "采样定理",
+    "type": "multi",
+    "difficulty": 1,
+    "stem": "对于带宽受限信号（最高频率为 $f_m$），关于奈奎斯特采样定理正确的有（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "采样频率 $f_s\\ge 2f_m$"
+      },
+      {
+        "key": "B",
+        "text": "奈奎斯特间隔 $T_s=\\frac{1}{2f_m}$"
+      },
+      {
+        "key": "C",
+        "text": "欠采样时会产生频谱混叠"
+      },
+      {
+        "key": "D",
+        "text": "只要采样就能完全恢复原信号"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "analysis": "采样角频率 $\\omega_s\\ge2\\omega_m$（临界可等号但工程留裕量）。欠采样导致频谱混叠，理想低通滤波器也无法无失真恢复原信号。",
+    "score": 8
+  },
+  {
+    "id": "XH-006",
+    "course": "信号与系统",
+    "chapter": "第2章 连续时间系统时域分析",
+    "point": "线性时不变性质",
+    "type": "judge",
+    "difficulty": 1,
+    "stem": "若某系统对输入 $x(t)$ 的响应为 $y(t)$，则对输入 $x(t-t_0)$ 的响应必为 $y(t-t_0)$ 是该系统具有线性的直接结果。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "analysis": "时延对应时不变性而非线性。线性指齐次性与可加性；时不变性指输入延时引起输出等量延时。",
+    "score": 4
+  },
+  {
+    "id": "XH-007",
+    "course": "信号与系统",
+    "chapter": "第3章 傅里叶变换",
+    "point": "冲激函数傅里叶变换",
+    "type": "blank",
+    "difficulty": 1,
+    "stem": "单位冲激信号 $\\delta(t)$ 的傅里叶变换 $X(j\\omega)=$ $\\underline{\\quad}$。",
+    "answer": [
+      "1",
+      "一"
+    ],
+    "analysis": "$X(j\\omega)=\\int_{-\\infty}^{\\infty}\\delta(t)e^{-j\\omega t}\\,\\text{d}t=1$，冲激信号的频谱为均匀频谱。",
+    "score": 4
+  },
+  {
+    "id": "XH-008",
+    "course": "信号与系统",
+    "chapter": "第4章 拉普拉斯变换",
+    "point": "部分分式展开",
+    "type": "blank",
+    "difficulty": 2,
+    "stem": "已知 $H(s)=\\frac{2}{s+3}$，则其原函数（因果信号）$h(t)=$ $\\underline{\\quad}$。",
+    "answer": [
+      "2e^(-3t)u(t)",
+      "2e^{-3t}u(t)",
+      "2e^{-3t}",
+      "2e^(-3t)"
+    ],
+    "analysis": "常用变换对 $e^{-at}u(t)\\leftrightarrow\\frac{1}{s+a}$，线性性质得 $h(t)=2e^{-3t}u(t)$（因果信号乘阶跃 $u(t)$）。",
+    "score": 5
+  },
+  {
+    "id": "XH-009",
+    "course": "信号与系统",
+    "chapter": "第2章 连续时间系统时域分析",
+    "point": "一阶RC电路响应",
+    "type": "essay",
+    "difficulty": 3,
+    "stem": "如图所示一阶 RC 充电电路，$t=0$ 时开关闭合接入直流电压 $U_s=10\\,\\text{V}$，电容初始电压 $u_C(0_-)=2\\,\\text{V}$，时间常数 $\\tau=RC=0.5\\,\\text{s}$。求 $t\\ge0$ 时的 $u_C(t)$ 与 $u_C(t)$ 达到 $8\\,\\text{V}$ 所需的时间 $t_1$。",
+    "image": "figures/rc-wave.svg",
+    "answer": "u_C(t) = 10 - 8e^(-2t) V (t>=0)，t1 ≈ 0.693 s",
+    "analysis": "三要素法：$u_C(\\infty)=U_s=10\\,\\text{V}$，$u_C(0_+)=u_C(0_-)=2\\,\\text{V}$，$\\tau=0.5\\,\\text{s}$，故\n$$u_C(t)=u_C(\\infty)+[u_C(0_+)-u_C(\\infty)]e^{-t/\\tau}=10-8e^{-2t}\\,\\text{V}\\quad(t\\ge0)$$\n令 $10-8e^{-2t_1}=8$，得 $e^{-2t_1}=0.25$，$t_1=\\frac{\\ln4}{2}=\\ln2\\approx0.693\\,\\text{s}$。\n\n【评分点】换路定则 $u_C(0_+)=u_C(0_-)$（4分）；三要素公式正确（6分）；数值结果正确（5分）。",
+    "score": 15
+  },
+  {
+    "id": "BDT-001",
+    "course": "半导体物理",
+    "chapter": "第1章 半导体中的电子状态",
+    "point": "本征半导体",
+    "type": "single",
+    "difficulty": 1,
+    "stem": "在室温下，本征硅（Si）半导体中电子浓度 $n_0$ 与空穴浓度 $p_0$ 的关系为（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "$n_0>p_0$"
+      },
+      {
+        "key": "B",
+        "text": "$n_0=p_0=n_i$"
+      },
+      {
+        "key": "C",
+        "text": "$n_0<p_0$"
+      },
+      {
+        "key": "D",
+        "text": "无法确定"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "本征半导体无杂质掺杂，载流子全部由本征激发产生，满足电中性条件 $n_0=p_0=n_i$。",
+    "score": 5
+  },
+  {
+    "id": "BDT-002",
+    "course": "半导体物理",
+    "chapter": "第2章 杂质半导体",
+    "point": "施主杂质",
+    "type": "single",
+    "difficulty": 1,
+    "stem": "在硅晶体中掺入磷（P）元素后形成 N 型半导体，磷原子在晶格中属于（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "受主杂质，产生空穴"
+      },
+      {
+        "key": "B",
+        "text": "施主杂质，电离后留下正电中心"
+      },
+      {
+        "key": "C",
+        "text": "深能级杂质"
+      },
+      {
+        "key": "D",
+        "text": "补偿杂质"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "磷是 V 族元素，5 个价电子中 4 个形成共价键，多余 1 个电子极易挣脱束缚成为自由电子（施主电离），留下带正电的施主离子。",
+    "score": 5
+  },
+  {
+    "id": "BDT-003",
+    "course": "半导体物理",
+    "chapter": "第5章 PN结",
+    "point": "PN结能带与内建电场",
+    "type": "single",
+    "difficulty": 2,
+    "stem": "PN 结处于热平衡状态时，空间电荷区（耗尽层）内的内建电场方向是（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "从 P 区指向 N 区"
+      },
+      {
+        "key": "B",
+        "text": "从 N 区指向 P 区"
+      },
+      {
+        "key": "C",
+        "text": "垂直于结平面外指"
+      },
+      {
+        "key": "D",
+        "text": "无内建电场"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "analysis": "N 区多子电子向 P 区扩散留下正离子，P 区多子空穴向 N 区扩散留下负离子。电场线由正电荷指向负电荷，故空间电荷区电场方向由 N 指向 P。",
+    "score": 5
+  },
+  {
+    "id": "BDT-004",
+    "course": "半导体物理",
+    "chapter": "第3章 载流子的输运",
+    "point": "迁移率与散射",
+    "type": "multi",
+    "difficulty": 2,
+    "stem": "影响半导体中载流子迁移率的因素有（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "电离杂质散射"
+      },
+      {
+        "key": "B",
+        "text": "晶格振动（声子）散射"
+      },
+      {
+        "key": "C",
+        "text": "温度"
+      },
+      {
+        "key": "D",
+        "text": "掺杂浓度"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "analysis": "迁移率由各种散射机制的平均自由时间决定。低掺杂低温以电离杂质散射为主；高温或高掺杂下声子散射显著，掺杂浓度与温度都会改变总散射概率从而影响迁移率。",
+    "score": 8
+  },
+  {
+    "id": "BDT-005",
+    "course": "半导体物理",
+    "chapter": "第5章 PN结",
+    "point": "PN结击穿机制",
+    "type": "multi",
+    "difficulty": 2,
+    "stem": "PN 结反向击穿的常见物理机制包括（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "雪崩击穿"
+      },
+      {
+        "key": "B",
+        "text": "隧道击穿（齐纳击穿）"
+      },
+      {
+        "key": "C",
+        "text": "热击穿"
+      },
+      {
+        "key": "D",
+        "text": "光生伏特击穿"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "analysis": "雪崩击穿（碰撞电离倍增，具有正温度系数）、齐纳/隧道击穿（重掺杂窄耗尽层高场致隧穿，负温度系数）以及热击穿（热失控导致不可逆损坏）。",
+    "score": 8
+  },
+  {
+    "id": "BDT-006",
+    "course": "半导体物理",
+    "chapter": "第2章 杂质半导体",
+    "point": "多子与少子",
+    "type": "judge",
+    "difficulty": 1,
+    "stem": "在 N 型半导体中，多子是电子，且电子浓度 $n_0$ 一定严格等于掺杂浓度 $N_D$，与少子空穴无关。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "analysis": "强电离且忽略本征激发时 $n_0\\approx N_D$；精确电中性条件为 $n_0=p_0+N_D$（全电离时），且本征激发不可忽略时需联立质量作用定律 $n_0p_0=n_i^2$ 求解。",
+    "score": 4
+  },
+  {
+    "id": "BDT-007",
+    "course": "半导体物理",
+    "chapter": "第5章 PN结",
+    "point": "二极管电流方程",
+    "type": "blank",
+    "difficulty": 1,
+    "stem": "理想 PN 结电流方程 $I=I_S\\left(e^{U/U_T}-1\\right)$ 中，室温（300K）下热电压 $U_T=\\frac{kT}{q}\\approx\\underline{\\quad}\\,\\text{mV}$（取整数）。",
+    "answer": [
+      "26"
+    ],
+    "analysis": "$U_T=kT/q$，室温 300K 时约为 $25.85\\,\\text{mV}\\approx26\\,\\text{mV}$（电路估算中有时也取 $26\\,\\text{mV}$）。",
+    "score": 4
+  },
+  {
+    "id": "BDT-008",
+    "course": "半导体物理",
+    "chapter": "第4章 非平衡载流子",
+    "point": "少子寿命与复合",
+    "type": "blank",
+    "difficulty": 2,
+    "stem": "非平衡载流子的复合率与净复合率正相关，少子浓度随时间按指数规律衰减时，表征衰减快慢的特征时间常数称为少子 $\\underline{\\quad}$。",
+    "answer": [
+      "寿命",
+      "寿命τ",
+      "寿命τs"
+    ],
+    "analysis": "非平衡少子浓度随时间变化 $\\Delta p(t)=\\Delta p(0)e^{-t/\\tau}$，其中 $\\tau$ 称为非平衡少子寿命（平均生存时间）。",
+    "score": 5
+  },
+  {
+    "id": "BDT-009",
+    "course": "半导体物理",
+    "chapter": "第5章 PN结",
+    "point": "PN结伏安特性分析",
+    "type": "essay",
+    "difficulty": 3,
+    "stem": "结合图中硅 PN 结的伏安特性曲线，解释正向导通时的“死区”现象、反向偏置下电流很小的原因，以及反向电压继续增大后出现击穿的条件。",
+    "image": "figures/pn-iv.svg",
+    "answer": "死区源于内建电势与势垒；反偏只有少子漂移电流Is极小；反压增大导致雪崩倍增或隧道效应击穿。",
+    "analysis": "（1）正向偏置较小时，外加电压主要用于抵消内建电势、降低势垒，载流子扩散电流很小（$e^{U/U_T}$ 尚未指数增长），宏观上不明显导通，该区域称死区（阈值/门坎电压 $U_{th}$，硅约 $0.5\\,\\text{V}$）。\n（2）反向偏置时空间电荷区变宽、势垒升高，多子扩散被抑制，只有少子在内建电场作用下形成极小的漂移电流（反向饱和电流 $I_S$），故曲线近似水平。\n（3）当反向电压增大到击穿电压 $U_{BR}$ 时，强电场引发载流子碰撞电离雪崩倍增（高击穿电压）或量子隧穿效应（重掺杂低击穿电压），反向电流急剧上升，发生反向击穿。\n\n【评分点】答出势垒降低与指数关系（5分）；答出少子漂移（5分）；区分雪崩与齐纳击穿机制（5分）。",
+    "score": 15
+  }
+]

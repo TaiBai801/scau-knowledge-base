@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="220" viewBox="0 0 440 220">
+  <rect width="440" height="220" fill="#ffffff"/>
+  <g stroke="#9ca3af" stroke-width="1.4" fill="none">
+    <line x1="40" y1="140" x2="415" y2="140"/>
+    <line x1="160" y1="200" x2="160" y2="20"/>
+  </g>
+  <path d="M60 142 C140 140 190 138 215 130 C245 115 255 60 262 25" stroke="#dc2626" stroke-width="3" fill="none"/>
+  <g fill="#1f2937" font-family="Arial, sans-serif" font-size="14">
+    <text x="15" y="30">I</text>
+    <text x="405" y="130">U</text>
+    <text x="215" y="162">UT</text>
+    <text x="255" y="162">Uon</text>
+    <text x="42" y="158">0</text>
+  </g>
+</svg>
