@@ -286,6 +286,23 @@ export async function handle(request) {
       return json({ error: '并发冲突，请重试' }, 409);
     }
 
+    // ── 刷题营访问门禁：校验密码（初始为账户绑定学号）──
+    if (action === 'verifyQuizAccess') {
+      const who = verifyUserToken(String(body.token || ''));
+      if (!who) return json({ error: '请先登录主站学生账号' }, 401);
+      if (!rateLimit('quizpwd:' + ip, 10, 60_000)) return json({ error: '尝试过于频繁，请 1 分钟后再试' }, 429);
+      const pwd = String(body.password || '').trim();
+      const { data } = await readJsonWithEtagSigned(USER_KEY);
+      const state = normalizeUsersState(data);
+      const u = state.users[who.username];
+      if (!u) return json({ error: '账号不存在' }, 401);
+      const sid = String(u.studentId || '').trim();
+      if (!sid) return json({ error: '你的账号尚未绑定学号，请先在主站绑定学号' }, 400);
+      if (pwd !== sid) return json({ error: '密码不正确（初始密码为你的绑定学号）' }, 401);
+      await auditLog(who.username, 0, 'user:quizAccess', '刷题营门禁验证通过');
+      return json({ ok: true, username: who.username });
+    }
+
     return json({ error: 'unknown action: ' + action }, 400);
   } catch (e) {
     return json({ error: e.message || String(e) }, 500);
