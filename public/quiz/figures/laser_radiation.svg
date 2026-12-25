@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" font-family="Microsoft YaHei, Arial, sans-serif">
+<rect width="900" height="340" fill="#ffffff"/>
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#0D5C5A"/>
+  </marker>
+  <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/>
+  </marker>
+</defs>
+<text x="450" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#0D5C5A">光的三种辐射与吸收过程示意（E₂ − E₁ = hν）</text>
+<rect x="30" y="55" width="275" height="265" rx="10" fill="#f4f8f8" stroke="#0D5C5A" stroke-width="1.5"/>
+<text x="167" y="88" text-anchor="middle" font-size="18" font-weight="bold" fill="#0D5C5A">自发辐射</text>
+<line x1="75" y1="135" x2="260" y2="135" stroke="#222" stroke-width="2.5"/>
+<text x="60" y="141" font-size="17" fill="#222">E₂</text>
+<line x1="75" y1="265" x2="260" y2="265" stroke="#222" stroke-width="2.5"/>
+<text x="60" y="271" font-size="17" fill="#222">E₁</text>
+<circle cx="150" cy="135" r="7" fill="#0D5C5A"/>
+<line x1="150" y1="145" x2="150" y2="252" stroke="#0D5C5A" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arr)"/>
+<line x1="162" y1="205" x2="215" y2="235" stroke="#c0392b" stroke-width="2.2" marker-end="url(#arrR)"/>
+<text x="222" y="240" font-size="14" fill="#c0392b">hν</text>
+<text x="167" y="305" text-anchor="middle" font-size="12.5" fill="#333">不受外界光场作用，方向/相位随机</text>
+<rect x="325" y="55" width="275" height="265" rx="10" fill="#f4f8f8" stroke="#0D5C5A" stroke-width="1.5"/>
+<text x="462" y="88" text-anchor="middle" font-size="18" font-weight="bold" fill="#0D5C5A">受激吸收</text>
+<line x1="370" y1="135" x2="555" y2="135" stroke="#222" stroke-width="2.5"/>
+<text x="355" y="141" font-size="17" fill="#222">E₂</text>
+<line x1="370" y1="265" x2="555" y2="265" stroke="#222" stroke-width="2.5"/>
+<text x="355" y="271" font-size="17" fill="#222">E₁</text>
+<line x1="345" y1="195" x2="430" y2="195" stroke="#c0392b" stroke-width="2.4" marker-end="url(#arrR)"/>
+<text x="355" y="185" font-size="14" fill="#c0392b">入射 hν</text>
+<line x1="470" y1="255" x2="470" y2="148" stroke="#0D5C5A" stroke-width="2.5" marker-end="url(#arr)"/>
+<circle cx="470" cy="135" r="7" fill="#0D5C5A"/>
+<text x="462" y="305" text-anchor="middle" font-size="12.5" fill="#333">吸收 1 个外来光子，低能级→高能级</text>
+<rect x="620" y="55" width="275" height="265" rx="10" fill="#f4f8f8" stroke="#0D5C5A" stroke-width="1.5"/>
+<text x="757" y="88" text-anchor="middle" font-size="18" font-weight="bold" fill="#0D5C5A">受激辐射</text>
+<line x1="665" y1="135" x2="850" y2="135" stroke="#222" stroke-width="2.5"/>
+<text x="650" y="141" font-size="17" fill="#222">E₂</text>
+<line x1="665" y1="265" x2="850" y2="265" stroke="#222" stroke-width="2.5"/>
+<text x="650" y="271" font-size="17" fill="#222">E₁</text>
+<line x1="635" y1="190" x2="715" y2="190" stroke="#c0392b" stroke-width="2.2" marker-end="url(#arrR)"/>
+<text x="635" y="178" font-size="13" fill="#c0392b">诱发 hν</text>
+<line x1="750" y1="145" x2="750" y2="252" stroke="#0D5C5A" stroke-width="2.5" marker-end="url(#arr)"/>
+<circle cx="750" cy="265" r="6" fill="#0D5C5A"/>
+<line x1="765" y1="200" x2="860" y2="200" stroke="#c0392b" stroke-width="2.2" marker-end="url(#arrR)"/>
+<line x1="765" y1="222" x2="860" y2="222" stroke="#c0392b" stroke-width="2.2" marker-end="url(#arrR)"/>
+<text x="825" y="186" font-size="13" fill="#c0392b">2hν 同频同相</text>
+<text x="757" y="305" text-anchor="middle" font-size="12.5" fill="#333">外来光子诱发，输出 2 个全同光子</text>
+</svg>

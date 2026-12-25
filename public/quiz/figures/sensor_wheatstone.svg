@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" width="520" height="360" font-family="Microsoft YaHei, Arial, sans-serif">
+<rect width="520" height="360" rx="10" fill="#ffffff" stroke="#d1d5db"/>
+<g stroke="#0D5C5A" stroke-width="2.5" fill="none">
+<line x1="260" y1="50" x2="80" y2="180"/><line x1="80" y1="180" x2="260" y2="310"/>
+<line x1="260" y1="50" x2="440" y2="180"/><line x1="440" y1="180" x2="260" y2="310"/>
+<rect x="165" y="92" width="40" height="26" transform="rotate(-38 185 105)" fill="#f0fdfa"/>
+<rect x="165" y="214" width="40" height="26" transform="rotate(38 185 227)" fill="#f0fdfa"/>
+<rect x="315" y="92" width="40" height="26" transform="rotate(38 335 105)" fill="#f0fdfa"/>
+<rect x="315" y="214" width="40" height="26" transform="rotate(-38 335 227)" fill="#f0fdfa"/>
+</g>
+<circle cx="260" cy="50" r="4" fill="#0D5C5A"/><circle cx="260" cy="310" r="4" fill="#0D5C5A"/>
+<circle cx="80" cy="180" r="4" fill="#0D5C5A"/><circle cx="440" cy="180" r="4" fill="#0D5C5A"/>
+<line x1="80" y1="180" x2="205" y2="180" stroke="#333" stroke-dasharray="5,4"/>
+<line x1="315" y1="180" x2="440" y2="180" stroke="#333" stroke-dasharray="5,4"/>
+<circle cx="205" cy="180" r="4" fill="#b91c1c"/><circle cx="315" cy="180" r="4" fill="#b91c1c"/>
+<g font-size="20" fill="#111827" text-anchor="middle">
+<text x="125" y="88">R1</text><text x="125" y="282">R2</text>
+<text x="395" y="88">R4</text><text x="395" y="282">R3</text>
+<text x="185" y="205" fill="#b91c1c" font-size="16">+</text><text x="335" y="205" fill="#b91c1c" font-size="16">−</text>
+<text x="260" y="205" fill="#b91c1c">U0</text>
+<text x="272" y="42">E（+）</text><text x="272" y="334">E（−）</text>
+</g>
+<text x="260" y="352" font-size="12" fill="#555" text-anchor="middle">左支路上臂 R1、下臂 R2；右支路上臂 R4、下臂 R3；输出 U0 接左右中点</text>
+</svg>

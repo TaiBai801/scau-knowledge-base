@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" font-family="Microsoft YaHei, Arial, sans-serif">
+<rect width="560" height="300" rx="10" fill="#ffffff" stroke="#d1d5db"/>
+<g stroke="#0D5C5A" stroke-width="2.5" fill="none">
+<line x1="90" y1="60" x2="470" y2="60"/>
+<line x1="90" y1="250" x2="470" y2="250"/>
+<line x1="90" y1="60" x2="90" y2="125"/>
+<line x1="90" y1="195" x2="90" y2="250"/>
+<circle cx="90" cy="160" r="26" fill="#f0fdfa"/>
+<rect x="260" y="50" width="40" height="20" fill="#f0fdfa"/>
+<rect x="255" y="95" width="30" height="70" fill="#f0fdfa"/>
+<rect x="405" y="95" width="30" height="70" fill="#f0fdfa"/>
+<line x1="270" y1="95" x2="270" y2="80"/><line x1="270" y1="80" x2="420" y2="95"/>
+<line x1="420" y1="165" x2="420" y2="250"/><line x1="270" y1="165" x2="270" y2="250"/>
+<circle cx="340" cy="200" r="22" fill="#fff" stroke="#333"/>
+</g>
+<g font-size="18" fill="#111827" text-anchor="middle">
+<text x="65" y="166">E</text>
+<text x="312" y="64">R</text>
+<text x="242" y="134" text-anchor="end">Rx</text>
+<text x="448" y="134">RN</text>
+<text x="340" y="206" font-size="16">V</text>
+<text x="345" y="92" font-size="15">K（切换开关）</text>
+</g>
+<text x="280" y="284" font-size="13" fill="#444" text-anchor="middle">切换 K 分别接通 Rx 支路（测 Ux）与 RN 标准电阻支路（测 UN）</text>
+</svg>
