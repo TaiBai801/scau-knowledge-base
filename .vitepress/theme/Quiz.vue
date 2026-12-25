@@ -541,6 +541,8 @@ const progress = computed(() => answers.value.filter(a => {
         </div>
 
         <div class="quiz-stem">{{ paper[currentIdx].stem }}</div>
+        <img v-if="paper[currentIdx].image" :src="paper[currentIdx].image" alt="题目配图"
+             style="display:block;max-width:100%;max-height:380px;margin:10px 0 14px;border:1px solid #E5E7EB;border-radius:8px;background:#fff">
 
         <!-- 单选 / 判断 -->
         <div v-if="paper[currentIdx].type === 'single'" class="quiz-options">
