@@ -330,7 +330,7 @@ export async function handle(request) {
         return json({ error: 'AI 接口未配置（需在 EdgeOne 环境变量添加 AI_API_KEY）' }, 503);
       }
       const baseUrl = String(process.env.AI_BASE_URL || 'https://api.deepseek.com/v1').replace(/\/+$/, '');
-      const model = String(process.env.AI_MODEL || 'deepseek-chat');
+      const model = String(process.env.AI_MODEL || 'deepseek-flash');
       const optsTxt = Array.isArray(q.options) ? q.options.map((o, i) => {
         if (typeof o === 'string') return o;
         return (o.key || String.fromCharCode(65 + i)) + '. ' + (o.text || '');
@@ -354,7 +354,7 @@ export async function handle(request) {
           headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + apiKey },
           body: JSON.stringify({
             model,
-            temperature: 0.3,
+            temperature: 0.3, thinking: { type: 'disabled' },
             messages: [
               { role: 'system', content: '你是耐心细致的高校专业课老师，讲解清晰具体，拒绝空话套话。' },
               { role: 'user', content: prompt },
