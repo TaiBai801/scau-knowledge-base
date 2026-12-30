@@ -303,6 +303,86 @@ export async function handle(request) {
       return json({ ok: true, username: who.username });
     }
 
+    // ── 刷题营 AI 深度解析：读取已生成缓存（登录学生共享）──
+    if (action === 'getQuizNotes') {
+      const who = verifyUserToken(String(body.token || ''));
+      if (!who) return json({ error: '未登录' }, 401);
+      const { data } = await readJsonWithEtagSigned('data/quiz-ai-notes.json');
+      return json({ ok: true, notes: (data && typeof data === 'object') ? data : {} });
+    }
+
+    // ── 刷题营 AI 深度解析：生成（有缓存直接返回，无则调 AI 生成并缓存）──
+    if (action === 'genQuizNote') {
+      const who = verifyUserToken(String(body.token || ''));
+      if (!who) return json({ error: '未登录' }, 401);
+      if (!rateLimit('ainote:' + who.username, 20, 60_000)) return json({ error: '生成太频繁，请稍后再试' }, 429);
+      const qid = String(body.qid || '').trim().slice(0, 60);
+      const q = body.question || {};
+      if (!qid || !String(q.stem || '').trim()) return json({ error: '缺题目信息' }, 400);
+      const KEY = 'data/quiz-ai-notes.json';
+      const { data } = await readJsonWithEtagSigned(KEY);
+      const cache = (data && typeof data === 'object') ? data : {};
+      if (cache[qid] && cache[qid].text) {
+        return json({ ok: true, text: cache[qid].text, cached: true });
+      }
+      const apiKey = process.env.AI_API_KEY || process.env.DEEPSEEK_API_KEY || '';
+      if (!apiKey) {
+        return json({ error: 'AI 接口未配置（需在 EdgeOne 环境变量添加 AI_API_KEY）' }, 503);
+      }
+      const baseUrl = String(process.env.AI_BASE_URL || 'https://api.deepseek.com/v1').replace(/\/+$/, '');
+      const model = String(process.env.AI_MODEL || 'deepseek-chat');
+      const optsTxt = Array.isArray(q.options) ? q.options.map((o, i) => {
+        if (typeof o === 'string') return o;
+        return (o.key || String.fromCharCode(65 + i)) + '. ' + (o.text || '');
+      }).join('\n') : '（判断/填空/简答题，无固定选项）';
+      const ansTxt = Array.isArray(q.answer) ? q.answer.join('、') : String(q.answer ?? '');
+      const prompt = [
+        '你是《' + String(q.course || '专业课') + '》课程的资深任课老师。请为下面这道题写一份高质量、具体、通俗的深度解析（220～380字），学生正在备考期末。',
+        '要求：',
+        '1. 开头一句话给出结论与核心考点（不要只说"本题考查XX"）；',
+        '2. 结合选项逐项或逐要点解释：正确项为什么正确（原理/公式推导/依据），每个干扰项错在哪里、混淆了什么概念；若是填空/简答题，给出关键推导步骤或踩分要点；',
+        '3. 最后一句给出这道题最容易踩的坑或记忆技巧；',
+        '4. 严禁使用"注意区分相近概念""注意细节"这类空话套话，直接讲实质知识。公式用 $...$ 包裹。',
+        '【题干】' + String(q.stem || '').slice(0, 1500),
+        '【选项】' + optsTxt.slice(0, 1500),
+        '【正确答案】' + ansTxt.slice(0, 300),
+        q.analysis ? ('【原简析】' + String(q.analysis).slice(0, 400)) : '',
+      ].filter(Boolean).join('\n');
+      try {
+        const r = await fetch(baseUrl + '/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + apiKey },
+          body: JSON.stringify({
+            model,
+            temperature: 0.3,
+            messages: [
+              { role: 'system', content: '你是耐心细致的高校专业课老师，讲解清晰具体，拒绝空话套话。' },
+              { role: 'user', content: prompt },
+            ],
+          }),
+        });
+        if (!r.ok) {
+          const t = await r.text().catch(() => '');
+          return json({ error: 'AI 服务返回错误（HTTP ' + r.status + '）' }, 502);
+        }
+        const j = await r.json();
+        const text = j && j.choices && j.choices[0] && j.choices[0].message ? String(j.choices[0].message.content || '').trim() : '';
+        if (!text) return json({ error: 'AI 返回内容为空，请重试' }, 502);
+        // 写缓存（ETag 重试）
+        for (let i = 0; i < 4; i++) {
+          const cur = await readJsonWithEtagSigned(KEY);
+          const st = (cur.data && typeof cur.data === 'object') ? cur.data : {};
+          st[qid] = { text, updatedAt: Date.now(), by: who.username };
+          const wr = await writeJsonIfMatch(KEY, st, cur.etag, 'private');
+          if (wr.ok) break;
+        }
+        await auditLog(who.username, 0, 'user:aiNote', qid);
+        return json({ ok: true, text, cached: false });
+      } catch (e) {
+        return json({ error: 'AI 请求失败：' + (e && e.message ? e.message : String(e)) }, 502);
+      }
+    }
+
     return json({ error: 'unknown action: ' + action }, 400);
   } catch (e) {
     return json({ error: e.message || String(e) }, 500);
